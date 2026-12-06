@@ -9,6 +9,7 @@ import {
   Tags,
 } from "lucide-react";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { isAdmin } from "@/lib/supabase/admin";
 
 const navigation = [
@@ -38,6 +39,7 @@ export default function AdminLayout({
 }
 
 async function AdminAccessLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  await connection();
   if (!(await isAdmin())) notFound();
 
   return (

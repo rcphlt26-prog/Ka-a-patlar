@@ -2,7 +2,7 @@
 
 > Bir şey yapmadan önce, kaça patlayacağını öğren.
 
-Türkiye odaklı maliyet hesaplama platformu. Araba sahipliği, ev kurma, tatil, düğün gibi kararların toplam maliyetini kalem kalem görmek için tasarlanıyor. Canlı alan adı: [kacyazar.com.tr](https://kacyazar.com.tr).
+Türkiye odaklı maliyet hesaplama platformu. Araba sahipliği, ev kurma, tatil, düğün gibi kararların toplam maliyetini kalem kalem görmek için tasarlanıyor. Hedef alan adı: [kacyazar.com.tr](https://kacyazar.com.tr).
 
 **Durum:** Faz 1–4 uygulama kodu hazır. Supabase ve Vercel canlı ayarları dağıtım öncesi ayrıca doğrulanmalı. 10 hesaplama aracı çalışıyor; diğer konular "Yakında" durumunda.
 
@@ -86,12 +86,13 @@ Yönetici rolü kullanıcı profil güncelleme API'siyle yükseltilemez; sunucu 
 
 ## Vercel ve alan adı
 
-1. Vercel projesinde **Settings > Domains** bölümüne `kacyazar.com.tr` ekle. İstersen `www.kacyazar.com.tr` alan adını da ekleyip kök alan adına yönlendir.
-2. Alan adını aldığın firmanın DNS ayarlarına Vercel'in proje için gösterdiği kayıtları gir. DNS kayıtları doğrulanana kadar alan adı açılmayabilir.
-3. Vercel **Settings > Environment Variables** bölümünde Production için `NEXT_PUBLIC_SITE_URL=https://kacyazar.com.tr` ayarla ve yeni dağıtım başlat.
+1. Vercel projesine `kacyazar.com.tr` Production domain olarak eklendi. DNS doğrulaması henüz tamamlanmadı.
+2. Natro DNS yönetiminde Vercel'in gösterdiği kaydı ekle: `A`, host `@`, değer `216.198.79.1`. Çakışan kök `A` kayıtlarını kaldır; kayıtların yayılması zaman alabilir.
+3. Vercel Production ortamında `NEXT_PUBLIC_SITE_URL=https://kacyazar.com.tr` ayarlı. Uygulamanın Supabase bağlantısı için ayrıca `NEXT_PUBLIC_SUPABASE_URL` ve `NEXT_PUBLIC_SUPABASE_ANON_KEY` adlarında environment variable gerekir. Supabase değerlerini Vercel'de ayarla; mevcut farklı isimli değişkenler uygulama tarafından okunmaz.
 4. Supabase **Authentication > URL Configuration** içinde Site URL'i `https://kacyazar.com.tr`, izinli Redirect URL'lerden birini `https://kacyazar.com.tr/auth/callback` yap. Geliştirme ve preview URL'lerini gerekiyorsa ayrıca koru.
+5. Vercel'de yeni bir deployment başlat. DNS ve environment variable'lar doğru olduğunda domain `Valid Configuration` olmalı.
 
-Alan adı Vercel'e eklenmeden önce alan adı kaydının kullanıcıya ait olması ve DNS yönetimine erişimin bulunması gerekir. DNS doğrulaması başarısızsa Vercel'in gösterdiği kayıtları ve alan adı sağlayıcısındaki mevcut kayıtları karşılaştır.
+Alan adı Vercel'e eklenmeden önce alan adı kaydının kullanıcıya ait olması ve DNS yönetimine erişimin bulunması gerekir. DNS doğrulanmıyorsa Natro'da alan adının nameserver'larının aktif olduğunu ve Vercel'in gösterdiği kaydın birebir girildiğini kontrol et.
 
 ## Dürüstlük kuralları
 

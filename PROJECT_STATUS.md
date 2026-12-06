@@ -1,6 +1,6 @@
 # PROJECT_STATUS
 
-Son güncelleme: 7 Aralık 2026 · Aşama: **Kaç Yazar markası kodda güncellendi; Vercel alan adı bağlantısı bekliyor**
+Son güncelleme: 7 Aralık 2026 · Aşama: **Kaç Yazar markası kodda güncellendi; Vercel ve Natro DNS doğrulaması bekliyor**
 
 ## Faz 1: tamamlandı
 
@@ -124,8 +124,9 @@ Next.js 16.5, React 19, TypeScript 5 (strict), Tailwind CSS 4, Recharts 3, Radix
 
 - Yerel `.env.local`: Supabase Project URL, public publishable key (`NEXT_PUBLIC_SUPABASE_ANON_KEY` değişkeninde) ve `http://localhost:3000`.
 - Supabase Auth Site URL: `https://kacyazar.com.tr` olarak güncellenmeli; izinli callback'lere production ve localhost `/auth/callback` eklenmeli.
-- Production Vercel ortamında aynı Supabase URL/public key ile `NEXT_PUBLIC_SITE_URL=https://kacyazar.com.tr` tanımlanmalı; alan adı DNS'i ve dağıtım ayarları henüz doğrulanmadı.
-- Vercel CLI/proje bağlantısı bu çalışma ortamında yok; Vercel hesabında alan adını ekleme ve kayıt kuruluşunda DNS doğrulama adımları bekliyor.
+- Vercel `kacyazar` projesine `kacyazar.com.tr` Production domain'i eklendi; durum `Invalid Configuration`. Vercel'in istediği Natro kaydı: `A`, host `@`, değer `216.198.79.1`.
+- Vercel Production'da `NEXT_PUBLIC_SITE_URL=https://kacyazar.com.tr` ayarlandı. `NEXT_PUBLIC_SUPABASE_URL` ve `NEXT_PUBLIC_SUPABASE_ANON_KEY` ise projede görünmüyor; mevcut eski isimli `SUPABASE_URL` / `SUPABASE_ANON_KEY` değişkenleri uygulamanın beklediği adlarla eşleşmiyor.
+- `connection()` ile admin yetki kontrolü istek zamanına alındı; Vercel'de eksik Supabase env nedeniyle oluşan derleme hatası için düzeltme yapıldı. Son push sonrası yeni deployment henüz doğrulanmadı.
 
 `supabase/migrations/20261206210000_initial_schema.sql` migration'ı SQL Editor'de bir kez çalıştırıldı; `CREATE TABLE` ifadeleri idempotent olmadığından tekrar çalıştırılmamalı. Canlı kontrol salt-okunur sorguyla 13 tablonun tamamında RLS'i ve 26 politikayı doğruladı. Seed'in 7 kategori, 10 yayımlanmış hesaplayıcı ve 3 demo fiyat kaydı da doğrulandı; fiyatların hepsi `is_demo = true` ve `unverified`. `.env.local` yerel geliştirme için hazır, ancak Vercel production env ayarları ve kayıt/giriş/kaydedilen hesaplama e2e denemesi ayrıca tamamlanmalı.
 
