@@ -3,9 +3,9 @@ import "server-only";
 import { createClient } from "./server";
 import { logSupabaseError } from "./config";
 
-export async function isAdmin() {
+export async function getAdminContext() {
   const supabase = await createClient();
-  if (!supabase) return false;
+  if (!supabase) return null;
 
   const {
     data: { user },
@@ -14,9 +14,9 @@ export async function isAdmin() {
 
   if (authError) {
     logSupabaseError("admin_authentication", authError);
-    return false;
+    return null;
   }
-  if (!user) return false;
+  if (!user) return null;
 
   const { data, error } = await supabase
     .from("profiles")
@@ -26,14 +26,22 @@ export async function isAdmin() {
 
   if (error) {
     logSupabaseError("admin_authorization", error);
-    return false;
+    return null;
   }
 
-  return data?.role === "admin";
+  if (data?.role !== "admin") return null;
+
+  return { supabase, userId: user.id };
+}
+
+export async function isAdmin() {
+  return Boolean(await getAdminContext());
 }
 
 export async function requireAdmin() {
-  if (!(await isAdmin())) {
+  const context = await getAdminContext();
+  if (!context) {
     throw new Error("Bu işlem için yönetici yetkisi gerekiyor.");
   }
+  return context;
 }

@@ -1,8 +1,9 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useRef, useState } from "react";
+import { startTransition, useRef, useState } from "react";
 import { AlertCircle, Calculator, Check, Link2, RotateCcw, Share2 } from "lucide-react";
+import { recordCalculatorUsage } from "@/app/actions/analytics";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getTool } from "@/lib/calculators/registry";
@@ -126,6 +127,13 @@ export function CalculatorTool({ slug, title }: { slug: string; title: string })
     setSnapshot(JSON.stringify(values));
     setShareStatus("");
     setShareUrl("");
+    startTransition(async () => {
+      try {
+        await recordCalculatorUsage(slug);
+      } catch {
+        console.error("[analytics] Calculator usage request failed");
+      }
+    });
     const params = buildShareParams(tool.fields, values);
     window.history.replaceState(null, "", `${window.location.pathname}?${params.toString()}`);
     // Mobilde sonuç formun altında kalır; kullanıcıyı oraya götür.

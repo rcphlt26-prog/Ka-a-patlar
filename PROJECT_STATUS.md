@@ -1,6 +1,6 @@
 # PROJECT_STATUS
 
-Son güncelleme: 6 Aralık 2026 · Aşama: **Faz 3 entegrasyonu hazır; canlı Supabase doğrulaması sürüyor**
+Son güncelleme: 6 Aralık 2026 · Aşama: **Faz 4 yönetim paneli kodu hazır; canlı kurulum adımları bekliyor**
 
 ## Faz 1: tamamlandı
 
@@ -51,10 +51,10 @@ Projede **kaynağı belgelenmiş resmi fiyat verisi yok.** Fiyat alanlarının v
 
 | Kontrol | Sonuç |
 | --- | --- |
-| `npm test` | 206 test, 14 dosya, hepsi geçiyor |
+| `npm test` | 210 test, 15 dosya, hepsi geçiyor |
 | `npm run lint` | Hatasız, uyarısız |
 | `npm run typecheck` | Hatasız |
-| `npm run build` | Başarılı (46 sayfa üretildi; Auth ve kayıtlı hesaplamalar rotaları dahil) |
+| `npm run build` | Başarılı (53 rota üretildi; Auth, yönetim ve yazılar dahil) |
 | Üretim sunucusunda tarama | Faz 2 baz çizgisi: 37 sayfa, kırık bağlantı yok; Faz 3 rotaları build ile doğrulandı |
 
 ### Testler
@@ -127,6 +127,27 @@ Next.js 16.5, React 19, TypeScript 5 (strict), Tailwind CSS 4, Recharts 3, Radix
 - Production Vercel ortamında aynı Supabase URL/public key ile `NEXT_PUBLIC_SITE_URL=https://kacapatlar.vercel.app` tanımlanmalı; dağıtım ortamı henüz doğrulanmadı.
 
 `supabase/migrations/20261206210000_initial_schema.sql` migration'ı SQL Editor'de bir kez çalıştırıldı; `CREATE TABLE` ifadeleri idempotent olmadığından tekrar çalıştırılmamalı. Canlı kontrol salt-okunur sorguyla 13 tablonun tamamında RLS'i ve 26 politikayı doğruladı. Seed'in 7 kategori, 10 yayımlanmış hesaplayıcı ve 3 demo fiyat kaydı da doğrulandı; fiyatların hepsi `is_demo = true` ve `unverified`. `.env.local` yerel geliştirme için hazır, ancak Vercel production env ayarları ve kayıt/giriş/kaydedilen hesaplama e2e denemesi ayrıca tamamlanmalı.
+
+## Faz 4: yönetim paneli
+
+- [x] `/yonetim` ve alt sayfalar sunucu tarafında `profiles.role = 'admin'` kontrolüyle korunuyor; her Server Action da kendi yetkisini ayrıca doğruluyor.
+- [x] Dashboard gerçek `calculator_usage`, sayfa görüntülenme ve fiyat kayıtlarını kullanıyor; veri yokken örnek istatistik üretmiyor.
+- [x] Hesaplama katalog kayıtları, fiyat kaynakları/fiyatlar, blog yazıları ve site ayarları için doğrulamalı CRUD formları; değişiklikler `admin_logs`'a yazılıyor.
+- [x] Fiyat değişiklik geçmişi mevcut veritabanı tetikleyicisiyle tutuluyor; doğrulama durumu, demo işareti, kaynak ve geçerlilik tarihleri yönetilebiliyor.
+- [x] Blog yazıları için SEO alanları ve yayımlanmış yazıların `/yazilar` liste/detay sayfaları eklendi.
+- [x] Dashboard sayfa görüntülenme kaydı ve başarılı hesaplama kullanım telemetrisi eklendi. Hesaplama girdileri ve kullanıcı kimliği analytics'e kaydedilmiyor; yönetim ve auth yolları görüntülenme sayımından hariç.
+- [x] Mobil uyumlu yönetim menüsü ve formlar; veritabanına bağlı bölümler yükleme sırasında Next.js Suspense ile sunuluyor.
+- [x] `20261206220000_admin_dashboard.sql` migration'ı: blog SEO alanları, RLS etkin `page_views` tablosu ve admin-only dashboard RPC.
+- [x] Girdi doğrulama testleri dahil `npm test` (210), `npm run lint`, `npm run typecheck` ve `npm run build` başarılı.
+
+### Canlıya alma / bilinen sınırlar
+
+- [ ] `20261206220000_admin_dashboard.sql` henüz canlı Supabase projesine uygulanmadı. İlk şema migration'ını tekrar çalıştırma; yalnızca bu yeni migration'ı SQL Editor'de uygula.
+- [ ] Güvenilir admin hesabı oluşturulduktan sonra SQL Editor'de ilgili kullanıcıyı `profiles.role = 'admin'` yap. Başka kullanıcılara admin rolü verme; arayüzden rol yükseltme özelliği yok.
+- [ ] Yeni hesaplama kayıtları katalog içeriğini yönetir; çalışan yeni hesaplama algoritması için ayrıca `src/lib/calculators/` modülü ve kayıt defteri girdisi gerekir.
+- [ ] Site ayarları DB'de JSON nesneleri olarak saklanır. Logo/iletişim/reklam ayarlarının bütün public site bileşenlerine bağlanması bu aşamada yapılmadı.
+- [ ] Dashboard kullanım verileri migration ve kod dağıtıldıktan sonra birikmeye başlar; geçmiş için sahte kayıt oluşturulmaz.
+- [ ] Canlı migration, admin rolü, Supabase Auth ve admin CRUD akışları production ortamında henüz uçtan uca doğrulanmadı. Vercel production env değişkenleri de ayrıca kontrol edilmeli.
 
 ## Sonraki aşamalar
 
