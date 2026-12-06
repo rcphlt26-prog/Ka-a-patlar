@@ -1,0 +1,121 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Check, Hourglass } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
+import { CalculatorCard } from "@/components/shared/calculator-card";
+import { PageHeader } from "@/components/shared/page-header";
+import {
+  calculators,
+  getCalculator,
+  getRelatedCalculators,
+} from "@/data/calculators";
+import { getCategory } from "@/data/categories";
+import { cn } from "@/lib/utils";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return calculators.map((c) => ({ slug: c.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const calculator = getCalculator(slug);
+  if (!calculator) return {};
+  return { title: calculator.title, description: calculator.description };
+}
+
+export default async function CalculatorPage({ params }: Props) {
+  const { slug } = await params;
+  const calculator = getCalculator(slug);
+  if (!calculator) notFound();
+
+  const category = getCategory(calculator.categorySlug);
+  const related = getRelatedCalculators(calculator);
+
+  return (
+    <>
+      <PageHeader
+        icon={calculator.icon}
+        title={calculator.title}
+        description={calculator.description}
+        breadcrumb={[
+          { label: "Ana sayfa", href: "/" },
+          ...(category
+            ? [{ label: category.title, href: `/kategori/${category.slug}` }]
+            : []),
+          { label: calculator.title },
+        ]}
+      />
+
+      <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 py-12 sm:px-6 lg:grid-cols-[1.4fr_1fr]">
+        <section
+          aria-labelledby="durum"
+          className="rounded-xl border border-border bg-white p-6"
+        >
+          <div className="flex items-center gap-3">
+            <span className="flex size-10 items-center justify-center rounded-lg bg-accent text-brand-ink">
+              <Hourglass className="size-5" aria-hidden />
+            </span>
+            <div>
+              <h2 id="durum" className="font-semibold text-navy">
+                Hesaplayıcı hazırlanıyor
+              </h2>
+              <Badge variant="muted" className="mt-1">
+                Yakında
+              </Badge>
+            </div>
+          </div>
+          <p className="mt-4 text-sm leading-relaxed text-slate-600">
+            Bu hesaplama henüz kullanıma açılmadı. Yayına girdiğinde kendi
+            rakamlarını girip toplam maliyeti kalem kalem görebileceksin.
+          </p>
+          {category && (
+            <Link
+              href={`/kategori/${category.slug}`}
+              className={cn(buttonVariants({ variant: "outline" }), "mt-6")}
+            >
+              {category.title} kategorisine dön
+            </Link>
+          )}
+        </section>
+
+        <section
+          aria-labelledby="kalemler"
+          className="rounded-xl border border-border bg-white p-6"
+        >
+          <h2 id="kalemler" className="font-semibold text-navy">
+            Hesaplamada yer alacak kalemler
+          </h2>
+          <ul className="mt-4 space-y-3">
+            {calculator.items.map((item) => (
+              <li key={item} className="flex items-start gap-3 text-sm text-slate-700">
+                <Check className="mt-0.5 size-4 shrink-0 text-brand-ink" aria-hidden />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      {related.length > 0 && (
+        <section aria-labelledby="benzer" className="border-t border-border bg-white">
+          <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
+            <h2 id="benzer" className="text-xl font-bold text-navy">
+              Aynı kategoriden diğer hesaplamalar
+            </h2>
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((c) => (
+                <li key={c.slug}>
+                  <CalculatorCard calculator={c} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+    </>
+  );
+}
