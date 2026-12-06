@@ -9,7 +9,7 @@ import { searchCalculators } from "@/lib/search";
 
 export const metadata: Metadata = {
   title: "Hesaplama ara",
-  description: "KaçaPatlar? hesaplama konularında arama yap.",
+  description: "Kaç Yazar hesaplama konularında arama yap.",
 };
 
 type Props = { searchParams: Promise<{ q?: string | string[] }> };

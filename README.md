@@ -1,10 +1,10 @@
-# KaçaPatlar?
+# Kaç Yazar
 
 > Bir şey yapmadan önce, kaça patlayacağını öğren.
 
-Türkiye odaklı maliyet hesaplama platformu. Araba sahipliği, ev kurma, tatil, düğün gibi kararların toplam maliyetini kalem kalem görmek için tasarlanıyor.
+Türkiye odaklı maliyet hesaplama platformu. Araba sahipliği, ev kurma, tatil, düğün gibi kararların toplam maliyetini kalem kalem görmek için tasarlanıyor. Canlı alan adı: [kacyazar.com.tr](https://kacyazar.com.tr).
 
-**Durum:** Faz 1–2 tamamlandı. Faz 3 Supabase entegrasyonu, canlı migration/seed ve Auth URL ayarları tamamlandı; canlı kayıt/giriş akışı henüz sınanmadı. 10 hesaplama aracı çalışıyor; diğer konular "Yakında" durumunda.
+**Durum:** Faz 1–4 uygulama kodu hazır. Supabase ve Vercel canlı ayarları dağıtım öncesi ayrıca doğrulanmalı. 10 hesaplama aracı çalışıyor; diğer konular "Yakında" durumunda.
 
 ## Teknolojiler
 
@@ -68,7 +68,7 @@ Projede kaynağı belgelenmiş resmi fiyat verisi yoktur. `demo: true` işaretli
 
 1. `.env.example` dosyasını `.env.local` olarak kopyala ve Supabase projesinden `Project URL` ile `Publishable key` (veya legacy `anon` public API key) değerlerini gir. Uygulama bu public anahtarı `NEXT_PUBLIC_SUPABASE_ANON_KEY` değişkeninden okur.
    PowerShell: `Copy-Item .env.example .env.local`
-2. `NEXT_PUBLIC_SITE_URL` değerini yerel veya dağıtım adresine ayarla. Supabase Dashboard > Authentication > URL Configuration içindeki Site URL ve Redirect URLs değerlerini eşleştir.
+2. `NEXT_PUBLIC_SITE_URL` değerini yerel veya dağıtım adresine ayarla. Production için `https://kacyazar.com.tr` kullan. Supabase Dashboard > Authentication > URL Configuration içindeki Site URL ve Redirect URLs değerlerini eşleştir.
 3. Supabase SQL Editor'de önce `supabase/migrations/20261206210000_initial_schema.sql`, ardından `supabase/seed.sql` dosyalarını çalıştır.
 4. `npm run dev` ile çalıştır. Bağlantı bilgileri yoksa auth ve kaydedilenler sayfaları bunu anlaşılır şekilde belirtir; üye olmadan hesaplama çalışmaya devam eder.
 
@@ -83,6 +83,15 @@ where id = (select id from auth.users where email = 'admin@example.com');
 ```
 
 Yönetici rolü kullanıcı profil güncelleme API'siyle yükseltilemez; sunucu rolü veritabanındaki `profiles` kaydından doğrular.
+
+## Vercel ve alan adı
+
+1. Vercel projesinde **Settings > Domains** bölümüne `kacyazar.com.tr` ekle. İstersen `www.kacyazar.com.tr` alan adını da ekleyip kök alan adına yönlendir.
+2. Alan adını aldığın firmanın DNS ayarlarına Vercel'in proje için gösterdiği kayıtları gir. DNS kayıtları doğrulanana kadar alan adı açılmayabilir.
+3. Vercel **Settings > Environment Variables** bölümünde Production için `NEXT_PUBLIC_SITE_URL=https://kacyazar.com.tr` ayarla ve yeni dağıtım başlat.
+4. Supabase **Authentication > URL Configuration** içinde Site URL'i `https://kacyazar.com.tr`, izinli Redirect URL'lerden birini `https://kacyazar.com.tr/auth/callback` yap. Geliştirme ve preview URL'lerini gerekiyorsa ayrıca koru.
+
+Alan adı Vercel'e eklenmeden önce alan adı kaydının kullanıcıya ait olması ve DNS yönetimine erişimin bulunması gerekir. DNS doğrulaması başarısızsa Vercel'in gösterdiği kayıtları ve alan adı sağlayıcısındaki mevcut kayıtları karşılaştır.
 
 ## Dürüstlük kuralları
 

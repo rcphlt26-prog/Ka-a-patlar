@@ -5,7 +5,7 @@ export function Logo({ className }: { className?: string }) {
   return (
     <Link
       href="/"
-      aria-label="KaçaPatlar? ana sayfa"
+      aria-label="Kaç Yazar ana sayfa"
       className={cn("inline-flex items-center gap-2.5 text-white", className)}
     >
       <span
@@ -15,7 +15,7 @@ export function Logo({ className }: { className?: string }) {
         ₺
       </span>
       <span className="text-lg font-bold tracking-tight">
-        KaçaPatlar<span className="text-brand">?</span>
+        Kaç Yazar
       </span>
     </Link>
   );

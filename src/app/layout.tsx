@@ -7,9 +7,10 @@ import { PageViewTracker } from "@/components/analytics/page-view-tracker";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  applicationName: "Kaç Yazar",
   title: {
-    default: "KaçaPatlar? | Gerçek maliyetini öğren",
-    template: "%s | KaçaPatlar?",
+    default: "Kaç Yazar | Gerçek maliyetini öğren",
+    template: "%s | Kaç Yazar",
   },
   description:
     "Bir şey yapmadan önce, kaça patlayacağını öğren. Araba almaktan ev kurmaya, tatile çıkmaktan tek başına yaşamaya maliyet hesaplama platformu.",

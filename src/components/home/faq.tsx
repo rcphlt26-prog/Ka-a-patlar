@@ -8,7 +8,7 @@ import {
 
 const faqs = [
   {
-    q: "KaçaPatlar? nedir?",
+    q: "Kaç Yazar nedir?",
     a: "Araba almak, ev kurmak, tatile çıkmak gibi kararların toplam maliyetini kalem kalem görmeni sağlayan, Türkiye’ye odaklı bir hesaplama platformu.",
   },
   {

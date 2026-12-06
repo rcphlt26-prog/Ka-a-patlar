@@ -7,7 +7,7 @@ import { logSupabaseError } from "@/lib/supabase/config";
 export default function ArticlesPage() {
   return (
     <>
-      <PageHeader title="Yazılar" description="KaçaPatlar? rehberleri ve maliyet notları." breadcrumb={[{ label: "Ana sayfa", href: "/" }, { label: "Yazılar" }]} />
+      <PageHeader title="Yazılar" description="Kaç Yazar rehberleri ve maliyet notları." breadcrumb={[{ label: "Ana sayfa", href: "/" }, { label: "Yazılar" }]} />
       <Suspense
         fallback={
           <p className="mx-auto my-12 max-w-6xl px-4 text-sm text-slate-600 sm:px-6">

@@ -44,7 +44,7 @@ async function AdminAccessLayout({ children }: Readonly<{ children: React.ReactN
     <div className="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 lg:py-9">
       <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-brand-ink">KaçaPatlar?</p>
+          <p className="text-sm font-semibold uppercase tracking-wide text-brand-ink">Kaç Yazar</p>
           <h1 className="mt-1 text-2xl font-bold text-navy sm:text-3xl">Yönetim paneli</h1>
         </div>
         <Link
