@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { logSupabaseError } from "@/lib/supabase/config";
 import { requireAdmin } from "@/lib/supabase/admin";
 import { PriceAdminForm, PriceSourceAdminForm } from "@/components/admin/admin-forms";
@@ -20,6 +21,7 @@ function formatDate(value: string) {
 }
 
 export default async function AdminPricesPage() {
+  await connection();
   const { supabase } = await requireAdmin();
   const [sourcesResult, pricesResult, historyResult] = await Promise.all([
     supabase

@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { logSupabaseError } from "@/lib/supabase/config";
 import { requireAdmin } from "@/lib/supabase/admin";
 import { ArticleAdminForm } from "@/components/admin/admin-forms";
@@ -5,6 +6,7 @@ import { ArticleAdminForm } from "@/components/admin/admin-forms";
 type CategoryOption = { id: string; slug: string; title: string };
 
 export default async function AdminArticlesPage() {
+  await connection();
   const { supabase } = await requireAdmin();
   const [categoriesResult, articlesResult] = await Promise.all([
     supabase.from("categories").select("id,slug,title").order("sort_order"),

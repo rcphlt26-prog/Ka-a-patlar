@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { logSupabaseError } from "@/lib/supabase/config";
 import { requireAdmin } from "@/lib/supabase/admin";
 import { SiteSettingAdminForm } from "@/components/admin/admin-forms";
@@ -21,6 +22,7 @@ function formatDate(value: string) {
 }
 
 export default async function AdminSettingsPage() {
+  await connection();
   const { supabase } = await requireAdmin();
   const { data, error } = await supabase
     .from("site_settings")

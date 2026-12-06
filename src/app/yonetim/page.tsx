@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight, Calculator, Eye, Gauge, Wallet } from "lucide-react";
+import { connection } from "next/server";
 import { logSupabaseError } from "@/lib/supabase/config";
 import { requireAdmin } from "@/lib/supabase/admin";
 
@@ -98,6 +99,7 @@ function MetricCard({
 }
 
 export default async function AdminDashboardPage() {
+  await connection();
   const { supabase } = await requireAdmin();
   const [metricsResult, pricesResult] = await Promise.all([
     supabase.rpc("admin_dashboard_metrics"),

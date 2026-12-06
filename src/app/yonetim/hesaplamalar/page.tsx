@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { logSupabaseError } from "@/lib/supabase/config";
 import { requireAdmin } from "@/lib/supabase/admin";
 import { CalculatorAdminForm } from "@/components/admin/admin-forms";
@@ -19,6 +20,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 export default async function AdminCalculatorsPage() {
+  await connection();
   const { supabase } = await requireAdmin();
   const [categoriesResult, calculatorsResult] = await Promise.all([
     supabase.from("categories").select("id,slug,title").order("sort_order"),
