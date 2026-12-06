@@ -8,7 +8,7 @@ export function PopularCalculators() {
       <SectionHeading
         id="populer"
         title="Popüler hesaplamalar"
-        description="Henüz kullanım verisi toplanmadığı için bu liste editör seçkisidir. Hesaplayıcılar hazırlandıkça yayına alınacak."
+        description="Henüz kullanım verisi toplanmadığı için bu liste editör seçkisidir. “Hesapla” etiketli olanlar kullanıma açık."
       />
       <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {popularCalculators.map((c) => (

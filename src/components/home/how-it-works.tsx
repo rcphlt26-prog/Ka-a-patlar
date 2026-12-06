@@ -7,11 +7,11 @@ const steps = [
   },
   {
     title: "Kendi rakamlarını gir",
-    text: "Güncel fiyatları sen yazarsın; sonuç senin durumuna göre çıkar.",
+    text: "Formdaki demo değerleri kendi güncel fiyatlarınla değiştirirsin; sonuç senin durumuna göre çıkar.",
   },
   {
     title: "Dökümü incele",
-    text: "Toplam tutarı ve her kalemin payını ayrı ayrı gör.",
+    text: "Aylık, yıllık ve toplam maliyeti, kalemlerin payını ve grafikleri aynı sayfada gör; istersen sonucu paylaş.",
   },
 ];
 
@@ -21,7 +21,7 @@ export function HowItWorks() {
       <SectionHeading
         id="nasil-calisir-baslik"
         title="Nasıl çalışır?"
-        description="Hesaplayıcılar yayına girdiğinde akış şöyle olacak."
+        description="“Hesapla” etiketli araçlarda akış şöyle:"
       />
       <ol className="mt-8 grid gap-4 md:grid-cols-3">
         {steps.map((s, i) => (

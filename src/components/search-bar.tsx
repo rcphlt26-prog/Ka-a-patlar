@@ -105,7 +105,7 @@ export function SearchBar({
                               {r.categoryTitle}
                             </span>
                           </span>
-                          <Badge variant="muted">Yakında</Badge>
+                          <Badge variant={r.live ? "solid" : "muted"}>{r.live ? "Hesapla" : "Yakında"}</Badge>
                         </Link>
                       </li>
                     ))}

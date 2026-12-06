@@ -15,6 +15,32 @@ export function formatTL(value: number) {
   return tl.format(value);
 }
 
+const tl2 = new Intl.NumberFormat("tr-TR", {
+  style: "currency",
+  currency: "TRY",
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+
+export function formatTL2(value: number) {
+  return tl2.format(value);
+}
+
+const dec = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 2 });
+
+export function formatNumber(value: number) {
+  return dec.format(value);
+}
+
+const compact = new Intl.NumberFormat("tr-TR", {
+  notation: "compact",
+  maximumFractionDigits: 1,
+});
+
+export function formatCompact(value: number) {
+  return compact.format(value);
+}
+
 export function formatDate(iso: string) {
   return new Intl.DateTimeFormat("tr-TR", {
     day: "numeric",

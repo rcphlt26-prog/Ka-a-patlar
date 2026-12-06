@@ -14,7 +14,7 @@ export default function AllCalculatorsPage() {
     <>
       <PageHeader
         title="Tüm hesaplamalar"
-        description="Kategoriye göre gruplanmış tüm konular. Hesaplayıcılar sırayla yayına alınacak."
+        description="Kategoriye göre gruplanmış tüm konular. “Hesapla” etiketli araçlar kullanıma açık, diğerleri sırayla yayına alınacak."
         breadcrumb={[{ label: "Ana sayfa", href: "/" }, { label: "Tüm hesaplamalar" }]}
       />
       <div className="mx-auto w-full max-w-6xl space-y-14 px-4 py-12 sm:px-6">

@@ -5,6 +5,7 @@ export type SearchEntry = {
   categorySlug: string;
   categoryTitle: string;
   keywords: string[];
+  live: boolean;
 };
 
 /** Türkçe karakterleri ve büyük/küçük harf farkını yok sayan normalizasyon. */

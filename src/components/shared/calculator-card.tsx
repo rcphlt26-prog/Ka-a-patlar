@@ -53,8 +53,11 @@ export function CalculatorCard({
         )}
       </div>
 
-      <Badge variant="muted" className={cn(!compact && "mt-3 self-start")}>
-        Yakında
+      <Badge
+        variant={calculator.live ? "solid" : "muted"}
+        className={cn(!compact && "mt-3 self-start")}
+      >
+        {calculator.live ? "Hesapla" : "Yakında"}
       </Badge>
     </Link>
   );

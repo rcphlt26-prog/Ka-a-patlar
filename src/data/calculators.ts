@@ -1,5 +1,9 @@
 import {
   Baby,
+  BatteryCharging,
+  Flame,
+  IdCard,
+  Zap,
   Bus,
   Cake,
   Camera,
@@ -41,11 +45,13 @@ export type Calculator = {
   popular?: boolean;
   /** "En çok kullanılan araçlar" bölümünde editör seçkisi olarak gösterilir. */
   tool?: boolean;
+  /** Hesaplayıcı çalışıyor mu? (lib/calculators/registry.ts ile aynı olmalı; testte doğrulanır.) */
+  live: boolean;
 };
 
 const ADDED = "2026-12-06";
 
-export const calculators: Calculator[] = [
+const rawCalculators: Omit<Calculator, "live">[] = [
   // Araç ve Ulaşım
   {
     slug: "arac-sahipligi",
@@ -293,7 +299,93 @@ export const calculators: Calculator[] = [
     keywords: ["bahçe", "balkon", "bitki", "çiçek", "sebze", "saksı"],
     addedAt: ADDED,
   },
+  // Faz 2: yeni araçlar
+  {
+    slug: "yakit-maliyeti",
+    title: "Yakıt maliyeti",
+    description: "Bir yolculuğun ya da aylık yolun yakıt ve geçiş ücretini hesapla.",
+    categorySlug: "arac-ve-ulasim",
+    icon: Fuel,
+    items: ["Yakıt", "Köprü ve otoyol ücreti", "Kişi başı pay"],
+    keywords: ["benzin", "mazot", "dizel", "yakıt", "yol masrafı", "tüketim", "otoyol"],
+    addedAt: ADDED,
+    tool: true,
+  },
+  {
+    slug: "elektrikli-mi-benzinli-mi",
+    title: "Elektrikli mi, benzinli mi?",
+    description: "İki aracın toplam sahip olma maliyetini ve fiyat farkının çıkma süresini karşılaştır.",
+    categorySlug: "arac-ve-ulasim",
+    icon: BatteryCharging,
+    items: ["Alış fiyatı", "Yakıt veya elektrik", "Bakım"],
+    keywords: ["elektrikli araç", "ev", "tesla", "togg", "şarj", "benzinli", "karşılaştırma"],
+    addedAt: ADDED,
+    popular: true,
+  },
+  {
+    slug: "elektrik-faturasi",
+    title: "Elektrik faturası",
+    description: "Tüketim ve birim fiyatlarla aylık ve yıllık elektrik faturanı hesapla.",
+    categorySlug: "ev-ve-yasam",
+    icon: Zap,
+    items: ["Enerji bedeli", "Dağıtım bedeli", "Sabit bedeller", "Vergi ve fonlar"],
+    keywords: ["elektrik", "fatura", "kwh", "kilovat", "tarife", "enerji"],
+    addedAt: ADDED,
+  },
+  {
+    slug: "dogalgaz-maliyeti",
+    title: "Doğalgaz maliyeti",
+    description: "Kış ve yaz tüketimine göre yıllık doğalgaz giderini ve mevsimlik faturayı gör.",
+    categorySlug: "ev-ve-yasam",
+    icon: Flame,
+    items: ["Doğalgaz bedeli", "Sabit bedeller", "Vergi ve fonlar"],
+    keywords: ["doğalgaz", "gaz", "kombi", "ısınma", "kalorifer", "fatura", "m3"],
+    addedAt: ADDED,
+  },
+  {
+    slug: "ehliyet-maliyeti",
+    title: "Ehliyet maliyeti",
+    description: "Kurs, sınav, harç ve olası tekrarlarla ehliyet almanın toplam bedeli.",
+    categorySlug: "arac-ve-ulasim",
+    icon: IdCard,
+    items: ["Sürücü kursu", "Sağlık raporu", "Sınav ücretleri", "Ek direksiyon dersleri", "Belge ve harç"],
+    keywords: ["ehliyet", "sürücü belgesi", "direksiyon", "kurs", "sınav", "b sınıfı"],
+    addedAt: ADDED,
+  },
 ];
+
+/** Hesaplayıcısı çalışan araçlar. */
+const LIVE_SLUGS = new Set([
+  "arac-sahipligi",
+  "yakit-maliyeti",
+  "elektrikli-mi-benzinli-mi",
+  "tek-basina-yasam",
+  "ev-kurma",
+  "elektrik-faturasi",
+  "dogalgaz-maliyeti",
+  "tatil-maliyeti",
+  "dugun-maliyeti",
+  "ehliyet-maliyeti",
+]);
+
+/** İlgili hesaplamalar (sayfa altında gösterilir). */
+const RELATED: Record<string, string[]> = {
+  "arac-sahipligi": ["yakit-maliyeti", "elektrikli-mi-benzinli-mi", "ehliyet-maliyeti"],
+  "yakit-maliyeti": ["arac-sahipligi", "elektrikli-mi-benzinli-mi", "tatil-maliyeti"],
+  "elektrikli-mi-benzinli-mi": ["arac-sahipligi", "yakit-maliyeti", "elektrik-faturasi"],
+  "tek-basina-yasam": ["ev-kurma", "elektrik-faturasi", "dogalgaz-maliyeti"],
+  "ev-kurma": ["tek-basina-yasam", "elektrik-faturasi", "dogalgaz-maliyeti"],
+  "elektrik-faturasi": ["dogalgaz-maliyeti", "tek-basina-yasam", "elektrikli-mi-benzinli-mi"],
+  "dogalgaz-maliyeti": ["elektrik-faturasi", "tek-basina-yasam", "ev-kurma"],
+  "tatil-maliyeti": ["yakit-maliyeti", "dugun-maliyeti", "tek-basina-yasam"],
+  "dugun-maliyeti": ["ev-kurma", "tatil-maliyeti", "tek-basina-yasam"],
+  "ehliyet-maliyeti": ["arac-sahipligi", "yakit-maliyeti", "elektrikli-mi-benzinli-mi"],
+};
+
+export const calculators: Calculator[] = rawCalculators.map((c) => ({
+  ...c,
+  live: LIVE_SLUGS.has(c.slug),
+}));
 
 export function getCalculator(slug: string): Calculator | undefined {
   return calculators.find((c) => c.slug === slug);
@@ -314,7 +406,13 @@ export function getNewestCalculators(limit: number): Calculator[] {
     .slice(0, limit);
 }
 
+export const liveCalculators = calculators.filter((c) => c.live);
+
 export function getRelatedCalculators(calculator: Calculator, limit = 3) {
+  const curated = (RELATED[calculator.slug] ?? [])
+    .map((slug) => getCalculator(slug))
+    .filter((c): c is Calculator => Boolean(c));
+  if (curated.length > 0) return curated.slice(0, limit);
   return calculators
     .filter(
       (c) => c.categorySlug === calculator.categorySlug && c.slug !== calculator.slug,
@@ -331,5 +429,6 @@ export function getSearchIndex(): SearchEntry[] {
     categorySlug: c.categorySlug,
     categoryTitle: getCategory(c.categorySlug)?.title ?? "",
     keywords: c.keywords,
+    live: c.live,
   }));
 }

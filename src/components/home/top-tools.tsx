@@ -8,7 +8,7 @@ export function TopTools() {
       <SectionHeading
         id="en-cok-kullanilan"
         title="En çok kullanılan araçlar"
-        description="Kullanım istatistiği henüz yok; sıralama gerçek veriye değil, editör seçimine dayanıyor."
+        description="Kullanım istatistiği henüz yok; sıralama gerçek veriye değil, editör seçimine dayanıyor. “Hesapla” etiketli araçlar kullanıma açık."
       />
       <ul className="mt-8 grid gap-3 md:grid-cols-2">
         {topTools.map((c) => (

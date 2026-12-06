@@ -11,7 +11,7 @@ export function NewCalculators() {
         <SectionHeading
           id="yeni-eklenenler"
           title="Yeni eklenen hesaplamalar"
-          description="Listeye en son eklenen konular. Hepsi hazırlık aşamasında."
+          description="Listeye en son eklenen konular."
         />
         <ul className="mt-8 grid gap-3 md:grid-cols-2">
           {items.map((c) => (

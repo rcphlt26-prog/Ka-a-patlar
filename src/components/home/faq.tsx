@@ -12,16 +12,16 @@ const faqs = [
     a: "Araba almak, ev kurmak, tatile çıkmak gibi kararların toplam maliyetini kalem kalem görmeni sağlayan, Türkiye’ye odaklı bir hesaplama platformu.",
   },
   {
-    q: "Hesaplayıcılar şu an çalışıyor mu?",
-    a: "Henüz değil. Bu aşamada site altyapısı, arama ve sayfa yapısı hazır. Her hesaplama sayfasında neyin hesaplanacağını görebilirsin; hesaplayıcılar sonraki aşamalarda eklenecek.",
+    q: "Hesaplayıcılar çalışıyor mu?",
+    a: "10 hesaplayıcı çalışıyor: araba sahipliği, yakıt, elektrikli mi benzinli mi, tek başına yaşam, ev kurma, elektrik faturası, doğalgaz, tatil, düğün ve ehliyet. “Yakında” etiketli diğer konular sırayla eklenecek.",
   },
   {
-    q: "Sonuçlar ne kadar kesin olacak?",
-    a: "Sonuçlar tahmindir. Fiyatları senin girdiğin rakamlara göre hesaplayacağız; bu yüzden güncel ve kendi durumuna uygun değerler girmen sonucu iyileştirir. Hesaplamalar finansal tavsiye değildir.",
+    q: "Sonuçlar ne kadar kesin?",
+    a: "Sonuçlar tahmindir ve tamamen senin girdiğin rakamlara dayanır. Formlardaki varsayılan fiyatlar kaynaksız demo değerlerdir; güncel fiyatları kendin girmelisin. Hesaplamalar finansal tavsiye değildir.",
   },
   {
     q: "Girdiğim bilgiler kaydediliyor mu?",
-    a: "Şu anda hiçbir form verisi sunucuya gönderilmiyor. Arama, tarayıcında çalışır. Veri toplayan bir özellik eklenirse bunu açıkça belirteceğiz.",
+    a: "Hayır. Hesaplamalar tarayıcında çalışır; girdiler sunucuya gönderilmez ve saklanmaz. “Sonucu paylaş”a bastığında değerler yalnızca oluşan bağlantının içinde yer alır.",
   },
   {
     q: "Ana sayfadaki rakamlar gerçek mi?",

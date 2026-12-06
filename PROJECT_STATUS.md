@@ -1,82 +1,138 @@
 # PROJECT_STATUS
 
-Son güncelleme: 6 Aralık 2026 · Aşama: **Faz 1 tamamlandı**
+Son güncelleme: 6 Aralık 2026 · Aşama: **Faz 3 entegrasyonu hazır; canlı Supabase doğrulaması sürüyor**
 
-## Tamamlananlar
+## Faz 1: tamamlandı
 
-- [x] Next.js 16 (App Router) + TypeScript strict + Tailwind CSS 4 + ESLint kurulumu
-- [x] shadcn/ui yapısı (`components.json`, `cn` yardımcısı, Button, Input, Badge, Accordion, Sheet)
-- [x] Tasarım sistemi: lacivert `#111827`, turuncu `#F97316`, beyaz, açık gri `#F8FAFC`; Inter Variable (Türkçe karakter destekli)
-- [x] Ana sayfa: Hero + canlı arama, Popüler hesaplamalar, Kategoriler, En çok kullanılan araçlar, Yeni eklenenler, Nasıl çalışır?, SSS, abonelik bilgi alanı, Footer
-- [x] 7 kategori sayfası (`/kategori/[slug]`)
-- [x] 22 hesaplama sayfası (`/hesapla/[slug]`), "Yakında" durumunda; kalem listesi ve benzer hesaplamalar içerir
-- [x] `/hesaplamalar` listesi ve `/ara` arama sonuç sayfası
-- [x] Özel 404 sayfası (doğru 404 durum koduyla)
-- [x] Header (masaüstü menü + mobil hamburger/Sheet), Footer, Breadcrumb, SearchBar, CategoryCard, CalculatorCard, PopularCalculators
-- [x] Erişilebilirlik: "İçeriğe geç" bağlantısı, odak halkası, `prefers-reduced-motion`, etiketli arama alanı, `aria-live` sonuç duyurusu
+- Next.js 16 (App Router) + TypeScript strict + Tailwind CSS 4 + ESLint
+- shadcn/ui yapısı (Button, Input, Badge, Accordion, Sheet), Inter Variable (Türkçe karakter destekli)
+- Ana sayfa (8 bölüm), 7 kategori sayfası, `/hesaplamalar`, `/ara`, özel 404
+- Header (mobil hamburger menü), Footer, Breadcrumb, SearchBar, CategoryCard, CalculatorCard, PopularCalculators
+- Türkçe karakterlere duyarlı arama (`src/lib/search.ts`)
+
+## Faz 2: tamamlananlar
+
+- [x] 10 çalışan hesaplama aracı, her biri kendi saf TypeScript modülünde (`src/lib/calculators/`)
+- [x] Ortak çekirdek (`shared.ts`): alan tanımları, Türkçe doğrulama mesajları, `parseNumber` (1.234,56 biçimi), sonuç türleri
+- [x] Genel form + sonuç arayüzü (`CalculatorTool`): doğrulama, hesapla/yeniden hesapla, sıfırla, sonucu paylaş
+- [x] Recharts grafikleri: gider dağılımı (halka + döküm listesi), aylık/yıllık karşılaştırma, alternatif karşılaştırması
+- [x] Her araç için benzersiz URL, "Nasıl hesaplanıyor?" bölümü, ilgili hesaplama araçları
+- [x] Paylaşım: değerler bağlantıda taşınır (`?monthlyKwh=500` gibi); bağlantıyı açan kişi sonucu hemen görür
+- [x] Hesaplayıcısı olmayan konular "Yakında" olarak kalmaya devam ediyor; kartlarda "Hesapla" / "Yakında" ayrımı var
+- [x] Ana sayfa metinleri gerçek duruma göre güncellendi (SSS, Nasıl çalışır?, bölüm açıklamaları)
+
+### Araçlar
+
+| # | Araç | URL | Modül | Gösterdiği sonuçlar |
+| --- | --- | --- | --- | --- |
+| 1 | Araba sahip olma maliyeti | `/hesapla/arac-sahipligi` | `carCost.ts` | aylık, yıllık, toplam, km başı |
+| 2 | Yakıt maliyeti | `/hesapla/yakit-maliyeti` | `fuelCost.ts` | yolculuk, kişi başı (>1 yolcu), km başı, litre, aylık/yıllık (sefer girilirse) |
+| 3 | Elektrikli mi, benzinli mi? | `/hesapla/elektrikli-mi-benzinli-mi` | `evVsGasoline.ts` | iki toplam, fark, km başı, başa baş süresi |
+| 4 | Tek başına yaşama maliyeti | `/hesapla/tek-basina-yasam` | `livingCost.ts` | aylık, yıllık, günlük, gelirden kalan (gelir girilirse) |
+| 5 | Ev kurma maliyeti | `/hesapla/ev-kurma` | `homeSetup.ts` | toplam, aylık ayırma tutarı |
+| 6 | Elektrik faturası | `/hesapla/elektrik-faturasi` | `electricity.ts` | aylık, yıllık, kWh başı, kişi başı (>1 kişi) |
+| 7 | Doğalgaz maliyeti | `/hesapla/dogalgaz-maliyeti` | `naturalGas.ts` | aylık ortalama, yıllık, m³ başı, m² başı, mevsimlik fatura grafiği |
+| 8 | Tatil bütçesi | `/hesapla/tatil-maliyeti` | `vacation.ts` | toplam, kişi başı, kişi başı günlük, aylık birikim |
+| 9 | Düğün maliyeti | `/hesapla/dugun-maliyeti` | `wedding.ts` | toplam, davetli başı, aylık birikim |
+| 10 | Ehliyet maliyeti | `/hesapla/ehliyet-maliyeti` | `drivingLicense.ts` | toplam, tekrar ve ek derslerin payı, senaryo grafiği |
+
+Her araç yalnızca anlamlı sonuçları gösterir (örn. tek kişilik evde "kişi başı" çıkmaz).
+
+## Fiyat verisi politikası
+
+Projede **kaynağı belgelenmiş resmi fiyat verisi yok.** Fiyat alanlarının varsayılan değerleri `demo: true` işaretli, kaynaksız örnek rakamlardır:
+
+- Formda alanın yanında "Demo değer" etiketi görünür; kullanıcı değiştirince "Senin değerin" olur.
+- Formun başında demo uyarısı vardır; SSS bu durumu açıklar.
+- Elektrik, doğalgaz, vergi/fon oranı ve ehliyet sınav ücretleri gibi resmi tarifeye bağlı alanlar kullanıcıdan alınır, "faturandan/kurumdan doğrula" ipucu taşır.
+- Resmi veri eklenecekse: kaynak adı, bağlantı ve geçerlilik tarihiyle `FieldSpec` içine ayrı bir alan olarak eklenmeli (bkz. sonraki aşama).
 
 ## Doğrulama
 
 | Kontrol | Sonuç |
 | --- | --- |
+| `npm test` | 206 test, 14 dosya, hepsi geçiyor |
 | `npm run lint` | Hatasız, uyarısız |
-| `tsc --noEmit` | Hatasız |
-| `npm run build` | Başarılı (37 statik sayfa) |
-| İç bağlantı taraması (üretim sunucusunda) | 32 sayfa tarandı, kırık bağlantı yok; `#kategoriler`, `#nasil-calisir`, `#sss` çapaları mevcut |
-| Arama (`kedi`, `SİGORTA`, `dugun`/`düğün`, `taksit`, olmayan sözcük) | Beklenen sonuçlar; sonuçsuz durum mesajı çalışıyor |
-| Bilinmeyen `/kategori/x`, `/hesapla/x` | 404 |
+| `npm run typecheck` | Hatasız |
+| `npm run build` | Başarılı (46 sayfa üretildi; Auth ve kayıtlı hesaplamalar rotaları dahil) |
+| Üretim sunucusunda tarama | Faz 2 baz çizgisi: 37 sayfa, kırık bağlantı yok; Faz 3 rotaları build ile doğrulandı |
 
-**Henüz yapılmayanlar (doğrulama):** Gerçek tarayıcıda görsel kontrol ve mobil ekran testi yapılamadı (geliştirme ortamında tarayıcı yoktu). Duyarlı düzen Tailwind sınıflarıyla yazıldı ama 320px, 768px ve 1280px genişliklerinde elle bakılmalı. Canlı arama panelinin tarayıcı davranışı da elle denenmeli.
+### Testler
+
+- **Her modül için ayrı dosya** (`src/lib/calculators/__tests__/*.test.ts`): elle hesaplanmış beklenen değerler, sıfır, negatif, ondalıklı, aşırı büyük ve sınır değerler, gereksiz sonuç alanının gizlenmesi.
+- **`all-tools.test.ts`** (100 test): 10 aracın tamamında her alan için negatif, üst sınır aşımı, alt/üst sınır değeri, boş alan, sonsuz değer, saflık (aynı girdi aynı sonuç) kontrolleri.
+- **`shared.test.ts`**: `parseNumber` (1.234,56 / 12,5 / geçersiz metin) ve doğrulama mesajları.
+- **`calculator-tool.test.tsx`** (jsdom): yazma, hata mesajları, hesaplama, "eski sonuç" uyarısı, sıfırlama, demo etiketi, paylaşım bağlantısından açılış, panoya kopyalama; 10 aracın tamamının arayüzde hatasız hesaplanması.
+- **`src/data/calculators.test.ts`**: `live` işaretleri ile kayıt defteri tutarlılığı.
+
+Testler ilk çalıştırmada geçti; hesaplamaların beklenen değerleri bağımsız olarak elle çıkarılmıştı.
+
+### Henüz doğrulanmayanlar (açık söylüyorum)
+
+- **Gerçek tarayıcıda görsel kontrol yapılmadı** (ortamda tarayıcı yok). Grafikler (Recharts) jsdom'da boyut olmadığı için çizilmiyor; çizim ve mobil düzen elle 320 / 768 / 1280 px genişliklerinde kontrol edilmeli.
+- `navigator.share` (mobil paylaşım menüsü) gerçek cihazda denenmedi; yalnızca pano yolu test edildi.
+- Hesaplama formülleri doğru çalışıyor ama içerdiği varsayımlar (örn. vergi oranının tek yüzde olarak girilmesi, değer kaybının doğrusal olması) sadeleştirmedir; her araçta "Nasıl hesaplanıyor?" ve notlar bunu belirtir.
 
 ## Bilinçli kararlar
 
-- Hiçbir hesaplayıcı çalışmıyor; sayfalar bunu açıkça belirtiyor.
-- Hero'daki fiş kartı "Demo" etiketli uydurma örnektir.
-- Abonelik formu yok (gönderim altyapısı olmadığı için); yerine durum bilgisi var.
-- Inter, Google Fonts yerine `@fontsource-variable/inter` ile paketten yükleniyor (dış istek yok).
-- Orijinal `#F97316` açık zeminde metin olarak yetersiz kontrast verdiği için metinde `#C2410C` (`brand-ink`) kullanıldı; `#F97316` arka plan ve lacivert üzerinde kullanılıyor.
-- Footer'da yıl yok: Cache Components modunda `new Date()` kullanımı ek yapılandırma gerektiriyor.
+- Hesaplama mantığı arayüzden bağımsız saf fonksiyon; arayüz yalnızca `FieldSpec` + `calculate` sözleşmesini kullanır. Yeni araç = yeni modül + `registry.ts` kaydı + `data/calculators.ts` girdisi.
+- Girdiler tarayıcıda işlenir, sunucuya gönderilmez.
+- Alan sınırları: tutarlar en fazla 1 milyar ₺; sayılar kendi mantıklı üst sınırlarıyla (örn. yıl ≤ 30). Sınırı aşan değer hata verir, sessizce kırpılmaz.
+- Değer kaybı alış fiyatını aşan satış değerinde 0 sayılır ve kullanıcıya not düşülür.
+- Aylık/yıllık karşılaştırma grafiği yalnızca aracın hem aylık hem yıllık sonucu varsa gösterilir.
 
-## Dosya yapısı
+## Dosya yapısı (Faz 2 eklemeleri)
 
 ```
 src/
-├── app/
-│   ├── layout.tsx            Kök düzen: font, Header, Footer, "içeriğe geç"
-│   ├── page.tsx              Ana sayfa
-│   ├── globals.css           Tema belirteçleri, odak ve hareket kuralları
-│   ├── not-found.tsx
-│   ├── ara/page.tsx
-│   ├── hesaplamalar/page.tsx
-│   ├── hesapla/[slug]/page.tsx
-│   └── kategori/[slug]/page.tsx
-├── components/
-│   ├── ui/                   button, input, badge, accordion, sheet
-│   ├── layout/               header, footer, logo, mobile-nav, site-nav
-│   ├── home/                 hero, receipt-demo, popular-calculators, categories-section,
-│   │                         top-tools, new-calculators, how-it-works, faq, subscription-notice
-│   ├── shared/               breadcrumb, category-card, calculator-card, page-header, section-heading
-│   └── search-bar.tsx        Tek istemci bileşeni (arama) + mobile-nav, accordion, sheet
-├── data/
-│   ├── categories.ts         7 kategori
-│   └── calculators.ts        22 hesaplama + yardımcı sorgular
-└── lib/
-    ├── search.ts             Türkçe duyarlı arama
-    └── utils.ts              cn, formatTL, formatDate
+├── lib/calculators/
+│   ├── shared.ts            Türler, doğrulama, parseNumber, runCalculation
+│   ├── registry.ts          10 aracın alanları, hesaplama fonksiyonu ve formül açıklamaları
+│   ├── carCost.ts  fuelCost.ts  evVsGasoline.ts  livingCost.ts  homeSetup.ts
+│   ├── electricity.ts  naturalGas.ts  vacation.ts  wedding.ts  drivingLicense.ts
+│   └── __tests__/           Her modül için test + all-tools + shared
+├── components/calculators/
+│   ├── calculator-tool.tsx  Form, doğrulama, hesaplama, paylaşım (istemci)
+│   ├── results-view.tsx     İstatistik kartları, grafikler, notlar
+│   └── charts.tsx           Recharts: dağılım, karşılaştırma, aylık/yıllık
+├── data/calculators.ts      27 konu; 10'u canlı (`live`), ilgili araçlar (`RELATED`)
+└── app/hesapla/[slug]/page.tsx   Canlı araç ya da "Yakında" sayfası
 ```
 
-İstemci bileşenleri yalnızca etkileşim gereken yerlerde: `search-bar`, `mobile-nav`, `ui/accordion`, `ui/sheet`.
+İstemci bileşenleri: `search-bar`, `mobile-nav`, `ui/accordion`, `ui/sheet`, `calculator-tool`, `results-view`, `charts`.
 
 ## Teknolojiler
 
-Next.js 16.5, React 19, TypeScript 5 (strict), Tailwind CSS 4, Radix UI, class-variance-authority, Lucide, `@fontsource-variable/inter`, ESLint 10.
+Next.js 16.5, React 19, TypeScript 5 (strict), Tailwind CSS 4, Recharts 3, Radix UI, Lucide, Vitest 5 + Testing Library + jsdom, ESLint.
 
-## Sonraki aşama (Faz 2) için öneriler
+## Faz 3: Supabase ve veritabanı
 
-- [ ] İlk hesaplayıcı: "Araba sahipliği maliyeti" (form, doğrulama, kalem kalem döküm)
-- [ ] Ortak hesaplayıcı iskeleti (girdi alanları, sonuç tablosu, paylaşılabilir bağlantı)
-- [ ] Hesaplama verilerinin kaynağı ve güncellik tarihi gösterimi
-- [ ] Gizlilik, kullanım koşulları ve hakkında sayfaları (footer'a eklenecek)
-- [ ] `sitemap.xml`, `robots.txt`, sayfa başına Open Graph bilgisi
-- [ ] E-posta abonelik altyapısı seçilirse abonelik formu
-- [ ] Gerçek cihazlarda mobil ve erişilebilirlik testi
+- [x] Server/browser Supabase client ayrımı; yalnızca public URL ve anon key istemciye açılır, service-role key kullanılmaz.
+- [x] E-posta/parola kayıt, giriş, çıkış ve doğrulama callback'i; oturum yenileme `proxy.ts` üzerinden.
+- [x] `profiles`, `categories`, `calculators`, `price_data`, `price_sources`, `price_history`, `articles`, `faq`, `site_settings`, `calculator_usage`, `saved_calculations`, `feedback`, `admin_logs` tabloları; ilişkiler, indeksler, güncelleme ve fiyat geçmişi tetikleyicileri.
+- [x] Bütün tablolarda RLS. Kullanıcı kayıtları sahiplik politikalarıyla sınırlı; admin rolü sunucuda veritabanından doğrulanıyor.
+- [x] Demo veri seed'i; örnek fiyatlar `is_demo = true` ve doğrulanmamış olarak işaretli.
+- [x] Sonucu açık kullanıcı onayıyla kaydetme; sunucu girdiyi doğrulayıp sonucu tekrar hesaplıyor. Üyelik olmadan araçlar çalışmaya devam ediyor.
+- [x] `.env.example`, README kurulum adımları ve bu durum belgesi güncellendi.
+- [x] Canlı Supabase doğrulaması: 13 public tablo ve tamamında RLS etkin; toplam 26 politika doğrulandı.
+- [x] Seed doğrulaması: 7 kategori, 10 yayımlanmış hesaplayıcı ve 3 demo fiyat kaydı bulundu. Üç fiyatın tamamı `is_demo = true` ve `verification_status = 'unverified'`.
+- [x] Supabase Auth Site URL ve Redirect URL'leri üretim ve localhost callback adresleriyle yapılandırıldı.
+- [x] `.env.local` yerel Supabase URL'si, public publishable key ve localhost site adresiyle hazırlandı.
+- [ ] Canlı kayıt/giriş ve kayıtlı hesaplama akışı henüz sınanmadı; üretim Vercel ortam değişkenleri ayrıca doğrulanmalı.
+
+### Bağlantı durumu
+
+- Yerel `.env.local`: Supabase Project URL, public publishable key (`NEXT_PUBLIC_SUPABASE_ANON_KEY` değişkeninde) ve `http://localhost:3000`.
+- Supabase Auth Site URL: `https://kacapatlar.vercel.app`; izinli callback'ler: production ve localhost `/auth/callback`.
+- Production Vercel ortamında aynı Supabase URL/public key ile `NEXT_PUBLIC_SITE_URL=https://kacapatlar.vercel.app` tanımlanmalı; dağıtım ortamı henüz doğrulanmadı.
+
+`supabase/migrations/20261206210000_initial_schema.sql` migration'ı SQL Editor'de bir kez çalıştırıldı; `CREATE TABLE` ifadeleri idempotent olmadığından tekrar çalıştırılmamalı. Canlı kontrol salt-okunur sorguyla 13 tablonun tamamında RLS'i ve 26 politikayı doğruladı. Seed'in 7 kategori, 10 yayımlanmış hesaplayıcı ve 3 demo fiyat kaydı da doğrulandı; fiyatların hepsi `is_demo = true` ve `unverified`. `.env.local` yerel geliştirme için hazır, ancak Vercel production env ayarları ve kayıt/giriş/kaydedilen hesaplama e2e denemesi ayrıca tamamlanmalı.
+
+## Sonraki aşamalar
+
+- [ ] Gerçek tarayıcıda görsel ve mobil kontrol; grafiklerin ve paylaşım menüsünün cihaz testi
+- [ ] Kaynaklı/gerçek fiyat verisi: örnek kayıtlar doğrulanmış kaynaklarla değiştirilmeden demo etiketleri korunmalı
+- [ ] Kalan 17 konunun hesaplayıcıları (ikinci el araç, taşınma, evcil hayvan, bebek, üniversite vb.)
+- [ ] Gizlilik, kullanım koşulları, hakkında sayfaları
+- [ ] `sitemap.xml`, `robots.txt`, Open Graph görselleri
+- [ ] İsteğe bağlı: sonucu PDF/görsel olarak dışa aktarma, sonuç karşılaştırma

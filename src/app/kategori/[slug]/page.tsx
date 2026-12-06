@@ -41,7 +41,7 @@ export default async function CategoryPage({ params }: Props) {
           Bu kategorideki hesaplamalar
         </h2>
         <p className="mt-1 text-sm text-slate-600">
-          Hesaplayıcılar hazırlanıyor; her sayfada neyin hesaplanacağını görebilirsin.
+          “Hesapla” etiketli araçlar kullanıma açık; “Yakında” olanlar hazırlanıyor.
         </p>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((c) => (
