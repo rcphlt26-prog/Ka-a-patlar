@@ -13,9 +13,8 @@ export function Footer() {
             Bir şey yapmadan önce, kaça patlayacağını öğren.
           </p>
           <p className="mt-6 max-w-sm text-xs leading-relaxed text-slate-400">
-            Site geliştirme aşamasındadır. Gösterilen örnek içerikler demodur;
-            hesaplamalar tahmini bilgi amaçlıdır ve finansal tavsiye
-            niteliği taşımaz.
+            Demo olarak etiketlenen değerler örnektir; hesaplamalar tahmini
+            bilgi amaçlıdır ve finansal tavsiye niteliği taşımaz.
           </p>
         </div>
 

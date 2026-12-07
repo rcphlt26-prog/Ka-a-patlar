@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { editorialArticles } from "@/data/articles";
 import { calculators } from "@/data/calculators";
 import { categories } from "@/data/categories";
 
@@ -32,6 +33,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/hesapla/${calculator.slug}`,
       changeFrequency: "weekly" as const,
       priority: calculator.live ? 0.9 : 0.3,
+    })),
+    ...editorialArticles.map((article) => ({
+      url: `${baseUrl}/yazilar/${article.slug}`,
+      lastModified: new Date(article.publishedAt),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
     })),
   ];
 }

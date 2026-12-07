@@ -101,6 +101,14 @@ export default async function CalculatorPage({ params }: Props) {
                 </li>
               ))}
             </ul>
+            <p className="mt-4 text-sm leading-relaxed text-slate-700">
+              <strong>Sonucu etkileyen girdiler:</strong>{" "}
+              {tool.fields.slice(0, 5).map((field) => field.label).join(", ")}
+              {tool.fields.length > 5 ? " ve formdaki diğer kalemler." : "."}
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-slate-700">
+              <strong>Örnek kullanım:</strong> {calculator.title.toLocaleLowerCase("tr-TR")} planlarken formdaki ilgili değerleri kendi tekliflerine, faturalarına veya tahminlerine göre değiştirip toplamın hangi gider kalemlerinden oluştuğunu inceleyebilirsin. Demo değerler güncel piyasa fiyatı değildir.
+            </p>
             <p className="mt-4 text-sm text-slate-600">
               Hesaplama tarayıcında çalışır ve değerlerin kendiliğinden gönderilmez. “Hesabıma kaydet”
               seçeneğini kullanırsan giriş yaptığın hesaba saklanır; “Sonucu paylaş” değerleri bağlantıya ekler.

@@ -5,6 +5,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { liveCalculators } from "@/data/calculators";
 
 export const faqs = [
   {
@@ -13,19 +14,27 @@ export const faqs = [
   },
   {
     q: "Hesaplayıcılar çalışıyor mu?",
-    a: "10 hesaplayıcı çalışıyor: araba sahipliği, yakıt, elektrikli mi benzinli mi, tek başına yaşam, ev kurma, elektrik faturası, doğalgaz, tatil, düğün ve ehliyet. “Yakında” etiketli diğer konular sırayla eklenecek.",
+    a: `${liveCalculators.length} hesaplayıcı kullanıma açık. Araç, ev ve yaşam, seyahat, alışveriş, özel günler, eğitim ve hobi konularındaki araçların tamamını Hesaplamalar sayfasında görebilirsin.`,
   },
   {
     q: "Sonuçlar ne kadar kesin?",
-    a: "Sonuçlar tahmindir ve tamamen senin girdiğin rakamlara dayanır. Formlardaki varsayılan fiyatlar kaynaksız demo değerlerdir; güncel fiyatları kendin girmelisin. Hesaplamalar finansal tavsiye değildir.",
+    a: "Sonuçlar, formda girdiğin tutarlar ve açıklanan formüller üzerinden üretilen tahminlerdir. Teklif, fatura veya resmi fiyat değildir; finansal karar öncesinde gerçek belgelerini ve koşullarını kontrol et.",
   },
   {
     q: "Girdiğim bilgiler kaydediliyor mu?",
-    a: "Hayır. Hesaplamalar tarayıcında çalışır; girdiler sunucuya gönderilmez ve saklanmaz. “Sonucu paylaş”a bastığında değerler yalnızca oluşan bağlantının içinde yer alır.",
+    a: "Hesaplamalar tarayıcında yapılır. Girdiler, “Hesabıma kaydet” seçeneğini kullanmadığın sürece sunucuya gönderilmez. Kaydetme özelliği oturum açmış kullanıcı hesabına kayıt yapar.",
   },
   {
-    q: "Ana sayfadaki rakamlar gerçek mi?",
-    a: "Hayır. Sayfada “Demo” etiketi taşıyan örnekler tasarımı göstermek için uydurulmuştur. Gerçek fiyat ya da kullanıcı istatistiği içermez.",
+    q: "Sonucu nasıl paylaşabilirim?",
+    a: "Hesaplama sonucundaki paylaşım düğmeleriyle bağlantıyı kopyalayabilir veya WhatsApp üzerinden gönderebilirsin. Bağlantı, sonucu yeniden oluşturmak için girdi değerlerini içerir; yalnızca paylaşmak istediğin kişilerle paylaş.",
+  },
+  {
+    q: "Güncel fiyatlar nereden geliyor?",
+    a: "Platform fiyatları otomatik güncellediğini iddia etmez. “Demo değer” etiketli tutarlar örnek girdilerdir; gerçek hesap için güncel fiyatı kendi teklif veya faturandan gir.",
+  },
+  {
+    q: "Kaç Yazar ile nasıl iletişim kurabilirim?",
+    a: "Şu anda herkese açık bir e-posta adresi veya iletişim formu bulunmuyor. Gerçekte tanımlanmamış iletişim bilgilerini yayınlamıyoruz.",
   },
 ];
 
