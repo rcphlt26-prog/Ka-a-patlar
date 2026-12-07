@@ -8,7 +8,7 @@ describe("hesaplama verisi", () => {
   it("canlı işaretli her hesaplamanın kayıt defterinde aracı var ve tersi de doğru", () => {
     const live = liveCalculators.map((c) => c.slug).sort();
     expect(live).toEqual(tools.map((t) => t.slug).sort());
-    expect(live).toHaveLength(10);
+    expect(live).toHaveLength(27);
   });
   it("slug'lar benzersiz ve kategoriler geçerli", () => {
     const slugs = calculators.map((c) => c.slug);

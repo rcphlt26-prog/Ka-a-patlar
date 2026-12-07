@@ -366,6 +366,23 @@ const LIVE_SLUGS = new Set([
   "tatil-maliyeti",
   "dugun-maliyeti",
   "ehliyet-maliyeti",
+  "ikinci-el-arac-alim",
+  "toplu-tasima-ya-da-arac",
+  "ev-tasima",
+  "evcil-hayvan-sahiplenme",
+  "yurt-disi-seyahat",
+  "hafta-sonu-kacamagi",
+  "taksitli-alisveris",
+  "telefon-sahipligi",
+  "bilgisayar-toplama",
+  "dogum-gunu-partisi",
+  "bebek-ilk-yil",
+  "universite-yasam-maliyeti",
+  "kurs-ve-sertifika",
+  "yurt-disi-egitim",
+  "fotografcilik-baslangic",
+  "youtube-kanali-kurma",
+  "balkon-bahcesi",
 ]);
 
 /** İlgili hesaplamalar (sayfa altında gösterilir). */
