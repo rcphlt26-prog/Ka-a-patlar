@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { Suspense } from "react";
 import "@fontsource-variable/inter";
 import { Footer } from "@/components/layout/footer";
@@ -82,12 +81,6 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
-        <Script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7925528729215112"
-          crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
       </body>
     </html>
   );
