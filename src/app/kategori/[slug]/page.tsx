@@ -16,7 +16,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const category = getCategory(slug);
   if (!category) return {};
-  return { title: category.title, description: category.description };
+  return {
+    title: `${category.title} Hesaplamaları`,
+    description: category.description,
+    alternates: { canonical: `/kategori/${category.slug}` },
+  };
 }
 
 export default async function CategoryPage({ params }: Props) {

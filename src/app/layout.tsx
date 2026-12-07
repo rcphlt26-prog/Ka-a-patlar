@@ -14,6 +14,23 @@ export const metadata: Metadata = {
   },
   description:
     "Bir şey yapmadan önce, kaça patlayacağını öğren. Araba almaktan ev kurmaya, tatile çıkmaktan tek başına yaşamaya maliyet hesaplama platformu.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://kacyazar.com.tr"),
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "tr_TR",
+    siteName: "Kaç Yazar",
+    title: "Kaç Yazar | Gerçek maliyetini öğren",
+    description:
+      "Araba, ev, tatil, düğün ve daha fazlasının tahmini maliyetini kalem kalem hesapla.",
+  },
+  twitter: {
+    card: "summary",
+    title: "Kaç Yazar",
+    description: "Türkiye odaklı maliyet hesaplama platformu.",
+  },
 };
 
 export default function RootLayout({
@@ -21,9 +38,35 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://kacyazar.com.tr";
+  const structuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: "Kaç Yazar",
+      url: siteUrl,
+      description: "Türkiye odaklı maliyet hesaplama platformu.",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "Kaç Yazar",
+      url: siteUrl,
+      inLanguage: "tr-TR",
+      potentialAction: {
+        "@type": "SearchAction",
+        target: `${siteUrl}/ara?q={search_term_string}`,
+        "query-input": "required name=search_term_string",
+      },
+    },
+  ];
   return (
     <html lang="tr" className="h-full">
       <body className="flex min-h-full flex-col font-sans">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+        />
         <Suspense fallback={null}>
           <PageViewTracker />
         </Suspense>

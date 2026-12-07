@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { startTransition, useRef, useState } from "react";
-import { AlertCircle, Calculator, Check, Link2, RotateCcw, Share2 } from "lucide-react";
+import { AlertCircle, Calculator, Check, Link2, MessageCircle, Printer, RotateCcw, Share2 } from "lucide-react";
 import { recordCalculatorUsage } from "@/app/actions/analytics";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -179,6 +179,27 @@ export function CalculatorTool({ slug, title }: { slug: string; title: string })
     }
   }
 
+  async function handleCopy() {
+    if (!tool || !result) return;
+    const params = buildShareParams(tool.fields, JSON.parse(snapshot) as Values);
+    const url = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setShareStatus("Bağlantı kopyalandı.");
+    } catch {
+      setShareUrl(url);
+      setShareStatus("Bağlantıyı elle kopyalayabilirsin.");
+    }
+  }
+
+  function handleWhatsApp() {
+    if (!tool || !result) return;
+    const params = buildShareParams(tool.fields, JSON.parse(snapshot) as Values);
+    const url = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
+    const text = `${title} sonucunu incele: ${url}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+  }
+
   function setValue(name: string, v: string) {
     setValues((prev) => ({ ...prev, [name]: v }));
     if (errors[name]) {
@@ -301,11 +322,23 @@ export function CalculatorTool({ slug, title }: { slug: string; title: string })
           <>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-xl font-bold text-navy">Sonuç</h2>
-              <div className="flex flex-wrap items-center gap-2">
+              <div data-no-print className="flex flex-wrap items-center gap-2">
                 {!stale && <SaveCalculationButton slug={slug} inputs={snapshot} />}
                 <Button type="button" variant="outline" size="sm" onClick={handleShare}>
                   {shareStatus.startsWith("Bağlantı kopyalandı") ? <Check aria-hidden /> : <Share2 aria-hidden />}
                   Sonucu paylaş
+                </Button>
+                <Button type="button" variant="outline" size="sm" onClick={handleCopy}>
+                  <Link2 aria-hidden />
+                  Bağlantıyı kopyala
+                </Button>
+                <Button type="button" variant="outline" size="sm" onClick={handleWhatsApp}>
+                  <MessageCircle aria-hidden />
+                  WhatsApp
+                </Button>
+                <Button type="button" variant="outline" size="sm" onClick={() => window.print()}>
+                  <Printer aria-hidden />
+                  PDF indir
                 </Button>
               </div>
             </div>

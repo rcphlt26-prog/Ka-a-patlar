@@ -6,7 +6,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-const faqs = [
+export const faqs = [
   {
     q: "Kaç Yazar nedir?",
     a: "Araba almak, ev kurmak, tatile çıkmak gibi kararların toplam maliyetini kalem kalem görmeni sağlayan, Türkiye’ye odaklı bir hesaplama platformu.",
@@ -30,8 +30,18 @@ const faqs = [
 ];
 
 export function Faq() {
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
   return (
     <section id="sss" aria-labelledby="sss-baslik" className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} />
       <SectionHeading id="sss-baslik" title="Sık sorulan sorular" />
       <Accordion type="single" collapsible className="mt-6 border-t border-border">
         {faqs.map((f, i) => (

@@ -27,7 +27,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const calculator = getCalculator(slug);
   if (!calculator) return {};
-  return { title: calculator.title, description: calculator.description };
+  return {
+    title: `${calculator.title} Hesapla`,
+    description: `${calculator.description} Kendi değerlerinle tahmini toplam, aylık ve yıllık maliyeti hesapla.`,
+    alternates: { canonical: `/hesapla/${calculator.slug}` },
+    openGraph: {
+      type: "website",
+      title: `${calculator.title} | Kaç Yazar`,
+      description: calculator.description,
+      url: `/hesapla/${calculator.slug}`,
+    },
+  };
 }
 
 export default async function CalculatorPage({ params }: Props) {
@@ -41,6 +51,23 @@ export default async function CalculatorPage({ params }: Props) {
 
   return (
     <>
+      {tool && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebApplication",
+              name: calculator.title,
+              applicationCategory: "FinanceApplication",
+              operatingSystem: "Web",
+              description: calculator.description,
+              inLanguage: "tr-TR",
+              url: `${process.env.NEXT_PUBLIC_SITE_URL || "https://kacyazar.com.tr"}/hesapla/${calculator.slug}`,
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
+      )}
       <PageHeader
         icon={calculator.icon}
         title={calculator.title}

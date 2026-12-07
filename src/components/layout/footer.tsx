@@ -50,6 +50,13 @@ export function Footer() {
                 Hesaplama ara
               </Link>
             </li>
+            <li><Link href="/hakkimizda" className="hover:text-white hover:underline">Hakkımızda</Link></li>
+            <li><Link href="/iletisim" className="hover:text-white hover:underline">İletişim</Link></li>
+            <li><Link href="/hesaplama-yontemleri" className="hover:text-white hover:underline">Hesaplama yöntemleri</Link></li>
+            <li><Link href="/sss" className="hover:text-white hover:underline">Sıkça sorulan sorular</Link></li>
+            <li><Link href="/gizlilik" className="hover:text-white hover:underline">Gizlilik</Link></li>
+            <li><Link href="/cerezler" className="hover:text-white hover:underline">Çerez politikası</Link></li>
+            <li><Link href="/kullanim-kosullari" className="hover:text-white hover:underline">Kullanım koşulları</Link></li>
           </ul>
         </nav>
       </div>

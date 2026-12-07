@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { PageHeader } from "@/components/shared/page-header";
 import { createClient } from "@/lib/supabase/server";
 import { logSupabaseError } from "@/lib/supabase/config";
@@ -28,6 +29,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: data.seo_title || data.title,
     description: data.seo_description || data.summary,
+    alternates: { canonical: `/yazilar/${slug}` },
+    openGraph: {
+      type: "article",
+      title: data.seo_title || data.title,
+      description: data.seo_description || data.summary,
+      url: `/yazilar/${slug}`,
+    },
+    twitter: {
+      card: "summary",
+      title: data.seo_title || data.title,
+      description: data.seo_description || data.summary,
+    },
   };
 }
 
@@ -52,7 +65,7 @@ async function ArticleContent({ params }: Props) {
 
   const { data: article, error } = await supabase
     .from("articles")
-    .select("title,summary,body,published_at")
+    .select("id,title,slug,summary,body,published_at,updated_at,category_id")
     .eq("slug", slug)
     .eq("status", "published")
     .maybeSingle();
@@ -66,9 +79,40 @@ async function ArticleContent({ params }: Props) {
     );
   }
   if (!article) notFound();
+  let related: Array<{ slug: string; title: string; summary: string }> = [];
+  if (article.category_id) {
+    const { data } = await supabase
+      .from("articles")
+      .select("slug,title,summary")
+      .eq("status", "published")
+      .eq("category_id", article.category_id)
+      .neq("id", article.id)
+      .order("published_at", { ascending: false })
+      .limit(3);
+    related = data ?? [];
+  }
+  const words = article.body.trim().split(/\s+/).filter(Boolean).length;
+  const readingMinutes = Math.max(1, Math.ceil(words / 180));
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://kacyazar.com.tr";
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.summary,
+    datePublished: article.published_at,
+    dateModified: article.updated_at || article.published_at,
+    inLanguage: "tr-TR",
+    mainEntityOfPage: `${siteUrl}/yazilar/${slug}`,
+    publisher: {
+      "@type": "Organization",
+      name: "Kaç Yazar",
+      url: siteUrl,
+    },
+  };
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, "\\u003c") }} />
       <PageHeader
         title={article.title}
         description={article.summary}
@@ -79,19 +123,44 @@ async function ArticleContent({ params }: Props) {
         ]}
       />
       <article className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
-        {article.published_at && (
-          <p className="mb-6 text-sm text-slate-500">
-            {new Intl.DateTimeFormat("tr-TR", {
-              dateStyle: "long",
-              timeZone: "Europe/Istanbul",
-            }).format(new Date(article.published_at))}
-          </p>
-        )}
+        <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-500">
+          {article.published_at && (
+            <time dateTime={article.published_at}>
+              Yayınlanma: {new Intl.DateTimeFormat("tr-TR", { dateStyle: "long", timeZone: "Europe/Istanbul" }).format(new Date(article.published_at))}
+            </time>
+          )}
+          {article.updated_at && (
+            <time dateTime={article.updated_at}>
+              Güncelleme: {new Intl.DateTimeFormat("tr-TR", { dateStyle: "long", timeZone: "Europe/Istanbul" }).format(new Date(article.updated_at))}
+            </time>
+          )}
+          <span>{readingMinutes} dakika okuma</span>
+        </div>
         <div className="space-y-4 text-base leading-8 text-slate-700">
           {article.body.split(/\r?\n/).filter(Boolean).map((paragraph: string, index: number) => (
             <p key={`${index}-${paragraph.slice(0, 24)}`}>{paragraph}</p>
           ))}
         </div>
+        <div className="mt-8 border-t border-border pt-6">
+          <h2 className="text-sm font-semibold text-navy">Yazıyı paylaş</h2>
+          <div className="mt-3 flex flex-wrap gap-3 text-sm">
+            <a className="underline" href={`https://wa.me/?text=${encodeURIComponent(`${article.title} ${siteUrl}/yazilar/${slug}`)}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a className="underline" href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(article.title)}&url=${encodeURIComponent(`${siteUrl}/yazilar/${slug}`)}`} target="_blank" rel="noopener noreferrer">X / Twitter</a>
+          </div>
+        </div>
+        {related.length > 0 && (
+          <aside className="mt-10 border-t border-border pt-8">
+            <h2 className="text-xl font-bold text-navy">İlgili yazılar</h2>
+            <ul className="mt-4 space-y-3">
+              {related.map((item) => (
+                <li key={item.slug}>
+                  <Link className="font-semibold text-navy hover:underline" href={`/yazilar/${item.slug}`}>{item.title}</Link>
+                  {item.summary && <p className="mt-1 text-sm text-slate-600">{item.summary}</p>}
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )}
       </article>
     </>
   );

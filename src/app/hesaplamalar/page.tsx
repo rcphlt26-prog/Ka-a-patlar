@@ -7,6 +7,7 @@ import { categories } from "@/data/categories";
 export const metadata: Metadata = {
   title: "Tüm hesaplamalar",
   description: "Kaç Yazar üzerindeki tüm hesaplama konuları, kategoriye göre.",
+  alternates: { canonical: "/hesaplamalar" },
 };
 
 export default function AllCalculatorsPage() {

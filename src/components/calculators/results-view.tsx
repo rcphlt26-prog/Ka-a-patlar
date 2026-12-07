@@ -30,6 +30,9 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 export function ResultsView({ result }: { result: BaseResult }) {
   const periods = periodData(result.stats);
   const hasItems = result.items.some((i) => i.amount > 0);
+  const highest = result.items
+    .filter((i) => i.amount > 0)
+    .sort((a, b) => b.amount - a.amount)[0];
 
   return (
     <div className="space-y-5">
@@ -58,6 +61,15 @@ export function ResultsView({ result }: { result: BaseResult }) {
         ))}
       </dl>
 
+      {highest && (
+        <Section title="En yüksek maliyet kalemi">
+          <p className="text-sm text-slate-600">
+            <strong className="text-navy">{highest.label}</strong>
+            <span className="ml-2 font-semibold tabular-nums text-brand-ink">{formatTL(highest.amount)}</span>
+          </p>
+        </Section>
+      )}
+
       {hasItems && (
         <Section title="Gider dağılımı">
           <DistributionChart items={result.items} />
@@ -77,15 +89,20 @@ export function ResultsView({ result }: { result: BaseResult }) {
       )}
 
       {result.notes.length > 0 && (
-        <ul className="space-y-2 rounded-xl bg-muted p-4 text-sm text-slate-700">
-          {result.notes.map((n) => (
-            <li key={n} className="flex gap-2.5">
-              <Info className="mt-0.5 size-4 shrink-0 text-slate-500" aria-hidden />
-              <span>{n}</span>
-            </li>
-          ))}
-        </ul>
+        <Section title="Kullanılan varsayımlar">
+          <ul className="space-y-2 text-sm text-slate-700">
+            {result.notes.map((n) => (
+              <li key={n} className="flex gap-2.5">
+                <Info className="mt-0.5 size-4 shrink-0 text-slate-500" aria-hidden />
+                <span>{n}</span>
+              </li>
+            ))}
+          </ul>
+        </Section>
       )}
+      <p className="rounded-lg border border-border bg-white px-4 py-3 text-xs text-slate-600">
+        Veri güncelleme tarihi: 7 Aralık 2026. Kaynağı doğrulanmış güncel piyasa fiyatı bulunmayan değerler demo olarak belirtilir.
+      </p>
     </div>
   );
 }

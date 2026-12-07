@@ -89,6 +89,8 @@ create table public.articles (
   summary text not null default '',
   body text not null default '',
   status text not null default 'draft' check (status in ('draft', 'published', 'archived')),
+  seo_title text not null default '',
+  seo_description text not null default '',
   published_at timestamptz,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()

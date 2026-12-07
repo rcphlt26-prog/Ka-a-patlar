@@ -1,8 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { PageHeader } from "@/components/shared/page-header";
 import { createClient } from "@/lib/supabase/server";
 import { logSupabaseError } from "@/lib/supabase/config";
+
+export const metadata: Metadata = {
+  title: "Yazılar",
+  description: "Kaç Yazar'ın maliyet hesaplama rehberleri, bütçe notları ve pratik bilgiler.",
+  alternates: { canonical: "/yazilar" },
+};
 
 export default function ArticlesPage() {
   return (
@@ -33,7 +40,7 @@ async function ArticleList() {
 
   const { data: articles, error } = await supabase
     .from("articles")
-    .select("id,slug,title,summary,published_at")
+    .select("id,slug,title,summary,published_at,updated_at")
     .eq("status", "published")
     .order("published_at", { ascending: false });
 
@@ -56,6 +63,11 @@ async function ArticleList() {
                   </Link>
                 </h2>
                 {article.summary && <p className="mt-3 text-sm leading-relaxed text-slate-600">{article.summary}</p>}
+                {article.published_at && (
+                  <p className="mt-4 text-xs text-slate-500">
+                    {new Intl.DateTimeFormat("tr-TR", { dateStyle: "long", timeZone: "Europe/Istanbul" }).format(new Date(article.published_at))}
+                  </p>
+                )}
               </article>
             </li>
           ))}
